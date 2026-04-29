@@ -194,15 +194,3 @@ end
 function crange(x::Array{Float64, 1}, distr::Distributions.Uniform{Float64})
   return crange(x, distr.a, distr.b)
 end
-
-
-sdist1 = Normal(s_i[1], sqrt(sH[1,1]))
-sdist2 = Normal(s_i[2], sqrt(sH[2,2]))
-sdist3 = Normal(s_i[3], sqrt(sH[3,3]))
-
-sort(pdf(sdist1, txtild[1,:]))
-sort(pdf(sdist2, txtild[2,:]))
-sort(pdf(sdist3, txtild[3,:]))
-
-sort(pdf(sdist1, txtild[1,:]).*pdf(sdist3, txtild[3,:]))
-sort(pdf(sdist1, txtild[1,:]).*pdf(sdist3, txtild[3,:]).*pdf(sdist2, txtild[2,:]))

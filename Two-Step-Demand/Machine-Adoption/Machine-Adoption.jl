@@ -103,6 +103,7 @@ end
 
 # Load all function
 @everywhere include("$(homedir())/Keurig/Scripts/Two-Step-Demand/Machine-Adoption/functions.jl")
+@everywhere include("$(homedir())/Keurig/Scripts/Two-Step-Demand/Machine-Adoption/rhalton.jl")
 # @everywhere include("Scripts/Two-Step-Demand/Machine-Adoption/functions.jl")
 
 # Chebyshev Approximation Setup
