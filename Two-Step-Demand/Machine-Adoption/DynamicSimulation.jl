@@ -113,7 +113,7 @@ end
 function DynamicEquation(cfun::cheby_fun, param::NamedTuple, hermite_set::NamedTuple)
   V1 = AF.Fun(cfun.domain, cfun.coef)
   V1_full(delta::Float64) = AF.extrapolate(V1, delta)
-  future_V1(delta::Float64) = HermiteIntegrate(V1, delta, param, hermite_set)
+  future_V1(delta::Float64) = HermiteIntegrate(V1_full, delta, param, hermite_set)
   V1_iter(delta::Float64) = delta + param.discount * future_V1(delta)
   new_coef = AF.transform(cfun.domain, map(V1_iter, cfun.points))
   return(cheby_fun(cfun.domain, cfun.points, new_coef))
@@ -134,6 +134,9 @@ function DynamicIteration(V1::Function, param::NamedTuple, cset::cheby_set,
     V1_full(delta::Float64) = AF.extrapolate(V1_new, delta)
     return(V1_full)
 end
+
+param = (discount = 0.98, α0 = 0.01, α1 = 0.95, sigma_α = 0.10, ω = 0.2816747,
+         ρ0 = 7.1280045, ρ1 = 0.9504942, sigma_p = 6.593)
 
 # Solve for a fixed point
 grid = range(1, 5, step = .01)
@@ -156,9 +159,6 @@ function StateTransit(s::Array{Float64, 1}, param::NamedTuple)
   s_next_distr = state_distribution(mu, param.sigma_α)
   return(s_next_distr)
 end
-
-param = (discount = 0.98, α0 = 0.01, α1 = 0.95, sigma_α = 0.10, ω = 0.2816747,
-         ρ0 = 7.1280045, ρ1 = 0.9504942, sigma_p = 6.593)
 
 function U(a::Int64, s::Array{Float64,1}, theta::Array{Float64,1})
   if (a = 0)
