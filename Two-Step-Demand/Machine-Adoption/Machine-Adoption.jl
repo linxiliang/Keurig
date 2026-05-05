@@ -286,7 +286,7 @@ for d=1:totdraws
     alpha = min(1, postd(-opt_new.minimum, -opt_old.minimum, theta1, theta0, bhat, sigb))
     if (rand()<=alpha)
       theta0 = theta1
-      ll0 = -opt_old.minimum
+      ll0 = -opt_new.minimum
       if controls
         kappa0 = opt_new.minimizer
       end
