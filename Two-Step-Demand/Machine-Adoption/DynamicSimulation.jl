@@ -113,7 +113,7 @@ end
 function DynamicEquation(cfun::cheby_fun, param::NamedTuple, hermite_set::NamedTuple)
   V1 = AF.Fun(cfun.domain, cfun.coef)
   V1_full(delta::Float64) = AF.extrapolate(V1, delta)
-  future_V1(delta::Float64) = HermiteIntegrate(V1, delta, param, hermite_set)
+  future_V1(delta::Float64) = HermiteIntegrate(V1_full, delta, param, hermite_set)
   V1_iter(delta::Float64) = delta + param.discount * future_V1(delta)
   new_coef = AF.transform(cfun.domain, map(V1_iter, cfun.points))
   return(cheby_fun(cfun.domain, cfun.points, new_coef))
@@ -125,8 +125,11 @@ function DynamicIteration(V1::Function, param::NamedTuple, cset::cheby_set,
     V1_cheby = DynamicEquation(V1, param, cset, hermite_set)
     while (err > tol)
         V1n = DynamicEquation(V1_cheby, param, hermite_set)
-        err = ErrEval(AF.Fun(V1_cheby.domain, V1_cheby.coef),
-                      AF.Fun(V1n.domain, V1n.coef), grid)
+        V1_cheby_fun = AF.Fun(V1_cheby.domain, V1_cheby.coef)
+        V1n_fun = AF.Fun(V1n.domain, V1n.coef)
+        V1_cheby_full(delta::Float64) = AF.extrapolate(V1_cheby_fun, delta)
+        V1n_full(delta::Float64) = AF.extrapolate(V1n_fun, delta)
+        err = ErrEval(V1_cheby_full, V1n_full, grid)
         # println("Current error is $(err)")
         V1_cheby = V1n
     end
