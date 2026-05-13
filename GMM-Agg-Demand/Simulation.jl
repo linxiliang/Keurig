@@ -42,7 +42,7 @@ function simulateMKT(SP::SimulationParameters)
         # Simulate household level consumer preferences
         i_pref = SP.sigma * randn(M)
         prices = 0.5 + randn(SP.T, NProd)*.20
-        meanU  = pref[1:(end-1)]' .+ pref[end]*prices
+        meanU  = SP.pref[1:(end-1)]' .+ SP.pref[end]*prices
         xi     = randn(SP.T, NProd)
         meanU  = meanU + xi
         adoption = zeros(Int64, M)
@@ -50,7 +50,7 @@ function simulateMKT(SP::SimulationParameters)
             # Try to draw from multinomial distribution
             avail = rand(NProd).<=0.9
             if all(avail .== false)
-                avall[1] = true
+                avail[1] = true
             end
             gindicator = (avail .& (G .== 1.0))
             unshift!(avail, true)
