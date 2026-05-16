@@ -66,7 +66,7 @@ end
         aslope = (coefun(ccoef, a+0.0001) - abase)/0.0001
         return abase + aslope * (x-a) # Linear Extrapolation
     else
-        bbase = ccoef(ccoef, b)
+        bbase = coefun(ccoef, b)
         bslope = (bbase - coefun(ccoef, b - 0.0001))/0.0001
         return bbase + bslope * (x-b) # Linear Extrapolation
     end
