@@ -216,10 +216,6 @@ function Bellman(W::Function, ds::dynamic_system)
   expected_waiting_value(s) = integrate(W, s, param)
   # Adoption Value
   adoption_value(s) =  adopt_value(s, param)
-
-  log(exp(discount*W(s)) +)
-  new_W(s) = V(s, a) + discount * int(V(x), state_transition)
-
 end
 
 
@@ -227,7 +223,7 @@ end
 function ErrEval(V1::Function, V2::Function, grid::Array{Array{Float64, 1}, 1})
   sumerr2 = sum((map(V1, grid) .- map(V2, grid)).^2)
   return(sumerr2)
-en
+end
 
 function ValueFuntionIterate(V1, u, state, discount, tol = 1e-10)
   # Value function iteration until error is less than tolerance
