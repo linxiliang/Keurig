@@ -179,7 +179,7 @@ for d = 1:N_0
 end
 
 pbar_n2 = ω .* xtild[1, :] .+ (1-ω) .* xtild[2, :]
-stild = hcat(ρ0 .+ ρ1 .*log.(pbar_n2), log.(pbar_n2), α0 .+ α1 .* log.(xtild[3, :].+1))'
+stild = Matrix(hcat(ρ0 .+ ρ1 .*log.(pbar_n2), log.(pbar_n2), α0 .+ α1 .* log.(xtild[3, :].+1))')
 wtild = ones(Float64, N_0); # gdoption value grid
 
 # The distribution of next period appropriate log transformed states are
