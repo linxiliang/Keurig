@@ -133,8 +133,8 @@ function W0Cheby(theta::Array{Float64,1}, s::Array{Float64,1}, cweights::Array{F
   mu = [ρ0 + ρ1 * log(pbar_n2), α0 + α1 * log(s[3]+1)];
   println(mu)
   EW0 = hermiteint2d(cweights, mu, sigma, pbar_n2);
-  EW1 = theta[1] + theta[2] * nodes_1[i] + wappx(nodes_3[k]);
-  W0 = abs(theta[3]) * log(exp(EW0/abs(theta[3])) + exp(EW1/abs(theta[3])))
+  EW1 = theta[1] + theta[2] * s[1] + wappx(s[3]);
+  W0 = abs(theta[3]) * log(exp(β * EW0/abs(theta[3])) + exp(EW1/abs(theta[3])))
   return (W0, EW0, EW1)
 end
 
