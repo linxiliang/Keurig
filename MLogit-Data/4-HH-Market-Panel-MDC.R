@@ -229,7 +229,6 @@ name_order = c("household_code", "trip_code_uc", "dma_code", "hh", "t", "brand_d
                "inventory", "kinventory", "total_price_paid",  "coupon_value", "brand_descr_orig", "kholding")
 hh_market_prod = hh_market_prod[, name_order, with = FALSE]
 hh_market_prod[brand_descr=="0NOTHING", `:=`(size=caf, total_price_paid=caf, price=1, purchased=as.integer(caf>0))]
-hh_market_prod[grepl(" KEURIG", brand_descr), keurig:=0]
 setkey(hh_market_prod, hh, t, brand_descr, keurig)
 
 if (cond_purch){
